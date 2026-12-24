@@ -1,0 +1,317 @@
+basePath: /api/v1
+definitions:
+  tipmaga-pz14_internal_core.Note:
+    properties:
+      content:
+        example: Текст заметки
+        type: string
+      createdAt:
+        type: string
+      id:
+        example: 1
+        type: integer
+      title:
+        example: Первая заметка
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  tipmaga-pz14_internal_core.NoteCreate:
+    properties:
+      content:
+        example: Текст заметки
+        type: string
+      title:
+        example: Новая заметка
+        type: string
+    type: object
+  tipmaga-pz14_internal_core.NoteUpdate:
+    properties:
+      content:
+        example: Новый текст
+        type: string
+      title:
+        example: Обновлённый заголовок
+        type: string
+    type: object
+info:
+  contact:
+    email: example@university.ru
+    name: Backend Course
+  description: 'REST API заметок (CRUD) + оптимизации PostgreSQL (ПЗ14): пул, keyset,
+    батчинг, поиск.'
+  title: Notes API
+  version: "1.1"
+paths:
+  /notes:
+    get:
+      description: Возвращает список всех заметок
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/tipmaga-pz14_internal_core.Note'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Список заметок
+      tags:
+      - notes
+    post:
+      consumes:
+      - application/json
+      description: Создаёт новую заметку
+      parameters:
+      - description: Данные новой заметки
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/tipmaga-pz14_internal_core.NoteCreate'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/tipmaga-pz14_internal_core.Note'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Создать заметку
+      tags:
+      - notes
+  /notes/{id}:
+    delete:
+      description: Удаляет заметку по идентификатору
+      parameters:
+      - description: ID заметки
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Удалить заметку
+      tags:
+      - notes
+    get:
+      description: Возвращает заметку по идентификатору
+      parameters:
+      - description: ID заметки
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipmaga-pz14_internal_core.Note'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Получить заметку
+      tags:
+      - notes
+    patch:
+      consumes:
+      - application/json
+      description: Обновляет только переданные поля заметки
+      parameters:
+      - description: ID заметки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Поля для обновления
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/tipmaga-pz14_internal_core.NoteUpdate'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tipmaga-pz14_internal_core.Note'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Обновить заметку (частично)
+      tags:
+      - notes
+  /notes/batch:
+    get:
+      description: Один SQL-запрос WHERE id = ANY($1) вместо N одиночных (устранение
+        N+1)
+      parameters:
+      - description: Список id через запятую
+        in: query
+        name: ids
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Получить заметки пачкой по id
+      tags:
+      - notes
+  /notes/keyset:
+    get:
+      description: 'Курсорная пагинация: after_created + after_id вместо OFFSET'
+      parameters:
+      - description: Размер страницы
+        in: query
+        name: limit
+        type: integer
+      - description: 'Курсор: created_at последнего элемента (RFC3339)'
+        in: query
+        name: after_created
+        type: string
+      - description: 'Курсор: id последнего элемента'
+        in: query
+        name: after_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Список заметок (keyset-пагинация)
+      tags:
+      - notes
+  /notes/nplus1:
+    get:
+      description: N отдельных запросов по одному id (для сравнения с /batch)
+      parameters:
+      - description: Список id через запятую
+        in: query
+        name: ids
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Демонстрация антипаттерна N+1
+      tags:
+      - notes
+  /notes/search:
+    get:
+      description: 'Поиск через GIN-индекс: to_tsvector(''simple'', title) @@ plainto_tsquery(...)'
+      parameters:
+      - description: Поисковый запрос
+        in: query
+        name: q
+        required: true
+        type: string
+      - description: Размер выдачи
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Полнотекстовый поиск по заголовку
+      tags:
+      - notes
+securityDefinitions:
+  BearerAuth:
+    description: 'Введите токен в формате: Bearer <token>'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
