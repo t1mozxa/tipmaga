@@ -1,5 +1,10 @@
+### Запуск сервера
 ![Запуск сервера](image-2.png)
+
+### Новые методы Swagger
 ![Новые методы Swagger](image.png)
+
+### Тесты Postman
 ![Тесты Postman](image-1.png)
 
 1. Чем keyset-пагинация лучше OFFSET/LIMIT на больших объёмах?

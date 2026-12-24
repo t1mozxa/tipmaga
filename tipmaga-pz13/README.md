@@ -1,20 +1,55 @@
+### Запуск сервера
 ![Запуск сервера](image.png)
+
+### Отладочная страница pprof
 ![http://localhost:8080/debug/pprof/](image-1.png)
+
+### Проверка эндпоинта /work через curl
 ![curl.exe http://localhost:8080/work](image-2.png)
+
+### CPU-профиль ДО оптимизации 
 ![CPU-профиль ДО оптимизации](image-3.png)
+
+### CPU-профиль ДО оптимизации
 ![CPU-профиль ДО оптимизации](image-4.png)
+
+### CPU-профиль ДО оптимизации 
 ![CPU-профиль ДО оптимизации](image-5.png)
+
+### Граф вызовов (CPU, до оптимизации)
 ![Graph](image-6.png)
+
+### Топ функций по CPU (до оптимизации)
 ![top](image-7.png)
+
+### Flamegraph (CPU, до оптимизации)
 ![flamegraph](image-8.png)
+
+### Heap-профиль 
 ![Heap-профиль](image-9.png)
+
+### Heap-профиль 
 ![Heap-профиль](image-10.png)
+
+### Топ функций по памяти (heap)
 ![top](image-11.png)
+
+### Flamegraph (heap)
 ![flamegraph](image-12.png)
+
+### Граф вызовов (heap)
 ![Graph](image-13.png)
+
+### Бенчмарки (до/после в одном прогоне)
 ![Бенчмарки (до/после в одном прогоне)](image-14.png)
+
+### Замеры ПОСЛЕ оптимизации (CPU)
 ![Замеры ПОСЛЕ оптимизации (CPU)](image-15.png)
+
+### Heap после оптимизации 
 ![Heap после](image-16.png)
+
+### Heap после оптимизации 
 ![Heap после](image-17.png)
 
 

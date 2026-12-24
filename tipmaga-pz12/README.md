@@ -1,13 +1,31 @@
-
+### Запуск сервера
 ![Запуск сервера](image.png)
+
+### Swagger — общий вид
 ![Swagger](image-1.png)
+
+### Swagger — схема модели Note
 ![Swagger](image-9.png)
+
+### GET /notes — список заметок
 ![Get notes](image-2.png)
+
+### POST /notes — создание заметки (запрос)
 ![Post notes](image-3.png)
+
+### POST /notes — создание заметки (ответ)
 ![Post notes](image-4.png)
+
+### GET /notes/{id} — получение заметки по ID
 ![Get notes id](image-5.png)
+
+### PATCH /notes/{id} — обновление (запрос)
 ![Patch notes id](image-6.png)
+
+### PATCH /notes/{id} — обновление (ответ)
 ![Patch notes id](image-7.png)
+
+### DELETE /notes/{id} — удаление заметки
 ![Delete notes id](image-8.png)
 
 1. Чем отличается OpenAPI от Swagger?
